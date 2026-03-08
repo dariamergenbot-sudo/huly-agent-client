@@ -2,34 +2,54 @@
 
 Typed Huly API client helpers for autonomous agents (REST + WebSocket).
 
+This repository is a pragmatic, tested integration layer around the official Huly typed client:
+
+- `@hcengineering/api-client`
+
 ## Goals
 
-- Programmatic, reliable Huly automation for agents (prefer API over browser)
-- Clean secret handling (Vaultwarden/Bitwarden CLI friendly)
-- Small, maintainable integration surface
+- Prefer **API automation** over browser automation (reliability, retries, speed)
+- Keep a **small, maintainable** integration surface
+- Encourage **per-agent identities** (auditability + permission isolation)
+- Vault-friendly secret handling (Vaultwarden/Bitwarden CLI patterns)
 
-## What works (validated on a self-hosted Huly)
+## Status
+
+Validated against a **self-hosted Huly** instance.
+
+Working:
 
 - Connect via `@hcengineering/api-client`
 - Read/list issues (Tracker)
-- Create issues programmatically
+- Create Tracker issues programmatically
 
-## Auth notes
+## Documentation
 
-Huly supports token auth, but **not all JWTs are accepted** by the API client as a `token`.
-In our self-hosted setup, **email+password** reliably works to obtain the correct workspace token.
+Start here:
 
-## Quickstart
+- `docs/README.md`
+- Auth & tokens: `docs/auth.md`
+- Tracker specifics: `docs/tracker.md`
+- Vaultwarden patterns: `docs/vaultwarden.md`
+- Ops/troubleshooting: `docs/ops.md`
+
+## Quickstart (CLI demo)
 
 ```bash
 cd packages/cli
 npm install
+
 HULY_URL=https://huly.example.com \
 HULY_WORKSPACE=my-workspace-slug \
 HULY_EMAIL=agent@example.com \
 HULY_PASSWORD='***' \
 node run.mjs
 ```
+
+## Security
+
+- No secrets in this repo.
+- Do not paste tokens/passwords into chat.
 
 ## License
 
