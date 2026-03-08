@@ -1,0 +1,10 @@
+{
+  "name": "@boredlabs/huly-agent-client-cli",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@hcengineering/api-client": "^0.7.19",
+    "@hcengineering/tracker": "^0.7.0",
+    "@hcengineering/rank": "^0.7.18"
+  }
+}
